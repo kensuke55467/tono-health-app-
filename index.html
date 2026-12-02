@@ -731,4 +731,820 @@
 
       <!-- 未交換の当選チケットがある場合の表示 -->
       <div class="ticket-banner" id="unclaimed-banner">
-        <p style="font-
+        <p style="font-size:14px; font-weight:700; color:#92400e; margin-bottom:8px;">🎁 未交換の当選引換券があります！</p>
+        <button class="btn btn-accent" style="min-height:44px; font-size:15px;" onclick="openTicketModal()">受付提示用の当選画面を開く</button>
+      </div>
+
+      <!-- カメラ表示エリア -->
+      <div id="qr-reader-container">
+        <p style="font-size:14px; font-weight:700; margin-bottom:8px; color:var(--primary);">受付に掲示された今月のQRコードを映してください</p>
+        <div id="qr-reader"></div>
+        <div class="qr-note">
+          <strong>【不正防止仕様】</strong><br>
+          会場別の月替わりQRコード（今月基準: <code>TONO_2026_12</code>）を照合し、1日1回のみスタンプを付与します。
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-outline" onclick="stopQrScanner()" style="min-height:44px; font-size:15px;">閉じる</button>
+          <button class="btn btn-accent" onclick="simulateQrSuccess()" style="min-height:44px; font-size:14px;">デモ用：受付QR成功</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 今日のミニ目標 -->
+    <div class="card">
+      <div class="card-title"><span>👟 今日の健康ミニ目標</span></div>
+      <p style="font-size:14px; color:#4b5563; margin-bottom:12px;">歩数計やスマホを見て、達成できたらボタンを押しましょう。</p>
+
+      <div class="goal-item">
+        <div>
+          <div class="goal-text">1日 1,000歩 歩いた！</div>
+          <div class="goal-sub">無理のないペースでお散歩</div>
+        </div>
+        <button class="check-btn" id="btn-walk" onclick="toggleGoal('walk')">記録する</button>
+      </div>
+
+      <div class="goal-item">
+        <div>
+          <div class="goal-text">自宅で簡単体操をした！</div>
+          <div class="goal-sub">ストレッチ・スクワットなど</div>
+        </div>
+        <button class="check-btn" id="btn-stretch" onclick="toggleGoal('stretch')">記録する</button>
+      </div>
+    </div>
+
+    <!-- 次回教室リマインド（公式LINE配信と連動） -->
+    <div class="card" style="background: var(--accent-light); border-color: #fed7aa;">
+      <div class="card-title" style="color: #c2410c;"><span>📢 次回の運動教室のお知らせ</span></div>
+      <p style="font-size:16px; font-weight:700;">12月11日（金） 10:00〜11:30</p>
+      <p style="font-size:15px; margin-top:4px;">会場：遠野市民センター（90分コース）</p>
+      <p style="font-size:13px; color:#7c2d12; margin-top:6px;">※開催前日の朝に公式LINEからもリマインド通知が届きます。</p>
+    </div>
+
+  </section>
+
+  <!-- ==================== 2. カレンダー（参加履歴・やったこと確認） ==================== -->
+  <section id="page-calendar" class="page">
+    <div class="card">
+      <div class="card-title"><span>📅 2026年12月 活動カレンダー</span></div>
+      <p style="font-size:14px; color:#4b5563;">日付をタップすると、その日の運動内容が確認できます。</p>
+
+      <div class="cal-grid" id="calendar-grid"></div>
+
+      <div style="display:flex; gap:14px; font-size:13px; margin-top:12px;">
+        <span>🟧 教室参加日</span>
+        <span>🟩 日常目標達成</span>
+      </div>
+
+      <div class="memo-box" id="calendar-detail">
+        <strong>12月2日（水）の記録</strong><br>
+        日付をタップすると詳細が表示されます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. みんなの広場（投稿削除＆管理者強制削除対応） ==================== -->
+  <section id="page-community" class="page">
+    <div class="card">
+      <div class="card-title">
+        <span>💬 みんなの健康広場</span>
+        <button class="admin-toggle-btn js-admin-btn" onclick="toggleAdminMode()">🛡️ 管理者モード</button>
+      </div>
+
+      <!-- 管理者モード中バナー -->
+      <div class="admin-panel js-admin-panel" style="padding:10px 12px;">
+        <p style="font-size:13px; font-weight:700; color:#991b1b;">
+          🛡️ 管理者モード有効中：不適切な投稿や個人情報の書き込みを強制削除できます。
+        </p>
+      </div>
+
+      <p style="font-size:14px; color:#4b5563; margin-bottom:10px;">ワンタップで送るか、自由に文章を書いて投稿できます。</p>
+
+      <div class="template-grid">
+        <button class="tpl-btn" onclick="addPost('今日も1,000歩以上歩きました！👟')">👟 今日も歩いたよ！</button>
+        <button class="tpl-btn" onclick="addPost('道の駅までお散歩に行ってきました🌿')">🌿 お出かけしたよ！</button>
+        <button class="tpl-btn" onclick="addPost('バランスの良い食事を食べました🍱')">🍱 美味しいご飯食べた！</button>
+        <button class="tpl-btn" onclick="addPost('次回の教室も参加します！楽しみ😊')">😊 次回も参加します！</button>
+      </div>
+
+      <div class="custom-post-box">
+        <label for="custom-post-text" style="display:block; font-size:14px; font-weight:700; color:var(--primary); margin-bottom:6px;">✏️ 自由にコメントを書く</label>
+        <textarea id="custom-post-text" class="custom-post-input" placeholder="例：今日は公園を2周散歩しました！体調も良いです。"></textarea>
+        <button class="btn btn-primary" style="min-height:48px; font-size:16px;" onclick="submitCustomPost()">投稿する</button>
+      </div>
+
+      <div id="posts-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 復習動画（Web内から追加・編集・削除可能） ==================== -->
+  <section id="page-videos" class="page">
+    <div class="card">
+      <div class="card-title">
+        <span>🎬 教室の運動・復習動画</span>
+        <button class="admin-toggle-btn js-admin-btn" onclick="toggleAdminMode()">🛡️ 管理者モード</button>
+      </div>
+
+      <!-- 管理者モード時のみ表示：YouTube動画追加・編集フォーム -->
+      <div class="admin-panel js-admin-panel">
+        <div class="admin-panel-title" id="video-form-heading">🎬 YouTube動画を追加する（管理者用）</div>
+        <input type="hidden" id="edit-video-index" value="-1" />
+
+        <div class="form-group">
+          <label class="form-label">動画タイトル</label>
+          <input type="text" id="video-title-input" class="form-input" placeholder="例：③ 肩こり解消！タオル体操" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">YouTubeのURL または 動画ID（11桁）</label>
+          <input type="text" id="video-url-input" class="form-input" placeholder="例：https://www.youtube.com/watch?v=xxxxx" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">運動のポイント（一言メモ）</label>
+          <input type="text" id="video-point-input" class="form-input" placeholder="例：痛みのない範囲でゆっくり伸ばしましょう。" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="video-save-btn" style="min-height:46px; font-size:15px;" onclick="saveVideoItem()">動画を追加する</button>
+          <button class="btn btn-outline" id="video-cancel-btn" style="min-height:46px; font-size:14px; display:none;" onclick="cancelEditVideo()">編集をキャンセル</button>
+        </div>
+
+        <div style="margin-top:10px; text-align:right;">
+          <button onclick="resetVideosToDefault()" style="background:none; border:none; color:#991b1b; font-size:12px; text-decoration:underline; cursor:pointer;">初期動画リストに戻す</button>
+        </div>
+      </div>
+
+      <p style="font-size:14px; color:#4b5563; margin-bottom:14px;">指導士が撮影した教室の運動のコツを動画でいつでも復習できます。</p>
+      <div id="video-list-container"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 月1回アンケート（Googleフォーム連携） ==================== -->
+  <section id="page-survey" class="page">
+    <div class="card">
+      <div class="card-title"><span>📝 今月の運動教室アンケート</span></div>
+      <p style="font-size:14px; color:#4b5563; margin-bottom:14px;">
+        複数回参加される方の負担を減らすため、アンケートは<strong>月1回</strong>のみ実施しています。より良い教室づくりのため、ぜひご意見をお聞かせください。
+      </p>
+
+      <div class="gform-box">
+        <p style="font-size:16px; font-weight:700; color:var(--primary);">📋 2026年12月度 定期アンケート（所要時間 約1分）</p>
+        <ul class="gform-list">
+          <li>今月の運動教室の満足度</li>
+          <li>次回やってみたい運動・ストレッチ</li>
+          <li>教室運営へのご意見・ご要望</li>
+        </ul>
+        <p style="font-size:13px; color:#374151; margin-bottom:14px;">
+          ※下のボタンを押すと外部のGoogleフォームが開きます。
+        </p>
+
+        <a href="https://docs.google.com/forms/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="gform-link-btn">
+          🌐 Googleフォームで回答する
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- くじ引き結果・受付目視交換モーダル -->
+<div class="modal-overlay" id="lottery-modal">
+  <div class="modal-box">
+    <div style="font-size:42px;">🎉</div>
+    <h2 style="font-size:21px; color:var(--accent); margin-top:4px;">当選おめでとうございます！</h2>
+    <div class="prize-badge" id="prize-text">遠野市内 共通商品券 500円分</div>
+    <p style="font-size:13px; color:#6b7280; margin-bottom:10px;" id="ticket-code-text">引換番号: TN-8492</p>
+
+    <div class="staff-check-box">
+      <strong>【教室受付スタッフ確認欄】</strong><br>
+      参加者に商品券・お米券等をお渡しした後、下の「引換完了」ボタンを押してください。
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" style="min-height:48px; font-size:15px;" onclick="closeLotteryModal()">後で交換する</button>
+      <button class="btn btn-accent" style="min-height:48px; font-size:15px;" onclick="redeemTicket()">引換完了にする</button>
+    </div>
+  </div>
+</div>
+
+<!-- 下部タブナビゲーション -->
+<nav>
+  <button class="nav-item active" onclick="switchTab('home', this)">
+    <span class="nav-icon">🏠</span><span>ホーム</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('calendar', this)">
+    <span class="nav-icon">📅</span><span>カレンダー</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('community', this)">
+    <span class="nav-icon">💬</span><span>広場</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('videos', this)">
+    <span class="nav-icon">🎬</span><span>復習動画</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('survey', this)">
+    <span class="nav-icon">📝</span><span>アンケート</span>
+  </button>
+</nav>
+
+<script>
+  // =========================================================================
+  // 【設定エリア】既存ツール（YouTube・QRコード・Googleフォーム・管理者PIN）
+  // =========================================================================
+  const APP_CONFIG = {
+    ADMIN_PIN: "1234",
+    VALID_QR_PREFIX: "TONO_2026_12",
+    GOOGLE_FORM_URL: "https://docs.google.com/forms/",
+    DEFAULT_VIDEOS: [
+      {
+        title: "① 転倒予防！ラダー運動の基本ステップ",
+        youtubeId: "M7lc1UVf-VE",
+        point: "目線は足元ばかり見ず、少し前を見てリズムよく足を動かしましょう。"
+      },
+      {
+        title: "② 自宅でできる！椅子に座って下半身ストレッチ",
+        youtubeId: "aqz-KE-bpKQ",
+        point: "息を止めずに、ゆっくり5秒数えながら膝を伸ばします。"
+      }
+    ]
+  };
+
+  // ==================== データ状態管理 ====================
+  function createDefaultState() {
+    return {
+      stamps: 4,
+      qrCheckedInToday: false,
+      unclaimedPrize: null,
+      walkDone: false,
+      stretchDone: false,
+      lastActiveDate: "2026-11-28",
+      classDays: {
+        4: "【90分コース参加】ラダー運動（基本ステップ）、体組成測定、下半身ストレッチを実施しました。",
+        11: "【90分コース参加】ラダー運動（応用）、ペアでのボール体操、血圧測定を実施しました。"
+      },
+      posts: [
+        { id: 1, name: "遠野 花子", isMine: false, time: "今日 09:15", text: "今日も1,000歩以上歩きました！👟", likes: 4, liked: false },
+        { id: 2, name: "佐々木 健一", isMine: false, time: "昨日 16:40", text: "次回の教室も参加します！楽しみ😊", likes: 6, liked: true }
+      ],
+      videos: JSON.parse(JSON.stringify(APP_CONFIG.DEFAULT_VIDEOS))
+    };
+  }
+
+  let appState = JSON.parse(localStorage.getItem("tonoHealthApp_v6")) || createDefaultState();
+  if (!appState.videos || !Array.isArray(appState.videos)) {
+    appState.videos = JSON.parse(JSON.stringify(APP_CONFIG.DEFAULT_VIDEOS));
+  }
+
+  let isAdminMode = false;
+  let html5QrCode = null;
+
+  function saveState() {
+    localStorage.setItem("tonoHealthApp_v6", JSON.stringify(appState));
+  }
+
+  // ==================== 管理者モード共通切り替え ====================
+  function toggleAdminMode() {
+    if (!isAdminMode) {
+      const pin = prompt("管理者用PINコードを入力してください（デモ用: 1234）");
+      if (pin === null) return;
+      if (pin !== APP_CONFIG.ADMIN_PIN) {
+        alert("PINコードが正しくありません。");
+        return;
+      }
+      isAdminMode = true;
+    } else {
+      isAdminMode = false;
+      cancelEditVideo();
+    }
+
+    document.querySelectorAll(".js-admin-btn").forEach(btn => {
+      btn.classList.toggle("active", isAdminMode);
+      btn.textContent = isAdminMode ? "🛡️ 管理者ON（解除）" : "🛡️ 管理者モード";
+    });
+
+    document.querySelectorAll(".js-admin-panel").forEach(panel => {
+      panel.style.display = isAdminMode ? "block" : "none";
+    });
+
+    renderPosts();
+    renderVideos();
+  }
+
+  // ==================== デモ用ワンタップ状態リセット ====================
+  function resetDemoState() {
+    if (!confirm("スタンプ数（4個）・くじ引き状態・今日の目標・投稿履歴をデモ初期状態にリセットしますか？\n（※追加したYouTube動画はそのまま保持されます）")) {
+      return;
+    }
+    const preservedVideos = appState.videos;
+    appState = createDefaultState();
+    appState.videos = preservedVideos;
+    saveState();
+
+    renderStamps();
+    renderGoals();
+    renderCalendar();
+    renderPosts();
+    alert("デモ用の初期状態にリセットしました！（スタンプ4個・未引換券なし）");
+  }
+
+  // ==================== 運動リマインド通知 ====================
+  function triggerReminderNotification(isManualTest = false) {
+    const toast = document.getElementById("remind-toast");
+    const msgEl = document.getElementById("remind-toast-msg");
+
+    let message = "";
+    if (!appState.walkDone && !appState.stretchDone) {
+      message = "本日の「1,000歩ウォーキング」と「簡単体操」がまだ未記録です！無理のない範囲で体を動かしましょう👟";
+    } else if (!appState.walkDone || !appState.stretchDone) {
+      message = "あと1つで本日の健康ミニ目標がコンプリートです！達成したらホーム画面から記録しましょう✨";
+    } else {
+      message = "本日の目標はすべて達成済みです！素晴らしい継続力です👏 次回の教室（12/11 遠野市民センター）もお待ちしています。";
+    }
+
+    msgEl.textContent = message;
+    toast.style.display = "block";
+
+    // ブラウザ標準の通知APIが許可されている場合はプッシュ通知も発火
+    if (isManualTest && "Notification" in window) {
+      if (Notification.permission === "granted") {
+        new Notification("遠野つながるヘルス", { body: message });
+      } else if (Notification.permission !== "denied") {
+        Notification.requestPermission().then(perm => {
+          if (perm === "granted") {
+            new Notification("遠野つながるヘルス", { body: message });
+          }
+        });
+      }
+    }
+  }
+
+  function closeRemindToast() {
+    document.getElementById("remind-toast").style.display = "none";
+  }
+
+  // ==================== 会場別QRコード発行 ====================
+  function onVenueSelectChange() {
+    const val = document.getElementById("qr-venue-select").value;
+    document.getElementById("qr-custom-venue-wrap").style.display = (val === "custom") ? "block" : "none";
+  }
+
+  function generateVenueQr() {
+    const selectVal = document.getElementById("qr-venue-select").value;
+    let venueName = selectVal;
+    if (selectVal === "custom") {
+      venueName = document.getElementById("qr-custom-venue-input").value.trim();
+      if (!venueName) {
+        alert("会場名を入力してください。");
+        return;
+      }
+    }
+
+    const qrPayload = `${APP_CONFIG.VALID_QR_PREFIX}:${venueName}`;
+    const box = document.getElementById("generated-qr-box");
+    const canvasWrap = document.getElementById("qrcode-canvas");
+    canvasWrap.innerHTML = "";
+
+    new QRCode(canvasWrap, {
+      text: qrPayload,
+      width: 180,
+      height: 180,
+      colorDark: "#1f2937",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    document.getElementById("generated-qr-title").textContent = `📍 会場：${venueName}`;
+    document.getElementById("generated-qr-code-label").textContent = `照合コード: ${qrPayload}`;
+    box.style.display = "block";
+  }
+
+  // ==================== タブ切り替え ====================
+  function switchTab(pageId, btnEl) {
+    if (html5QrCode) {
+      stopQrScanner();
+    }
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    document.getElementById("page-" + pageId).classList.add("active");
+    btnEl.classList.add("active");
+  }
+
+  // ==================== スタンプ＆くじ描画 ====================
+  function renderStamps() {
+    const container = document.getElementById("stamps-container");
+    container.innerHTML = "";
+    for (let i = 1; i <= 5; i++) {
+      const slot = document.createElement("div");
+      slot.className = "stamp-slot" + (i <= appState.stamps ? " filled" : "");
+      slot.innerHTML = i <= appState.stamps ? "<span>💮</span>済" : i + "回目";
+      container.appendChild(slot);
+    }
+    const lotteryBtn = document.getElementById("lottery-btn");
+    lotteryBtn.disabled = appState.stamps < 5;
+
+    const banner = document.getElementById("unclaimed-banner");
+    banner.style.display = appState.unclaimedPrize ? "block" : "none";
+  }
+
+  // ==================== 実機カメラQRスキャナー ====================
+  function startQrScanner() {
+    const container = document.getElementById("qr-reader-container");
+    container.style.display = "block";
+
+    html5QrCode = new Html5Qrcode("qr-reader");
+    const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+
+    html5QrCode.start(
+      { facingMode: "environment" },
+      config,
+      (decodedText) => {
+        stopQrScanner();
+        handleQrDecoded(decodedText);
+      },
+      () => {}
+    ).catch(() => {
+      alert("カメラの起動が許可されていないか、PC環境のためカメラが見つかりません。「デモ用：受付QR成功」ボタンで動作確認できます。");
+    });
+  }
+
+  function stopQrScanner() {
+    const container = document.getElementById("qr-reader-container");
+    if (html5QrCode) {
+      html5QrCode.stop().then(() => {
+        html5QrCode.clear();
+        html5QrCode = null;
+        container.style.display = "none";
+      }).catch(() => {
+        html5QrCode = null;
+        container.style.display = "none";
+      });
+    } else {
+      container.style.display = "none";
+    }
+  }
+
+  function handleQrDecoded(codeText) {
+    if (appState.qrCheckedInToday) {
+      alert("本日の来場チェックインはすでに完了しています（不正防止のため1日1回まで）。");
+      return;
+    }
+    if (!codeText.startsWith(APP_CONFIG.VALID_QR_PREFIX)) {
+      alert("無効なQRコードです。今月の遠野運動教室の受付QRコードを読み取ってください。");
+      return;
+    }
+
+    const parts = codeText.split(":");
+    const venue = parts[1] ? parts[1] : "遠野市民センター";
+    appState.qrCheckedInToday = true;
+    addStamp(`【${venue}】の受付QRコードを照合しました！`, venue);
+  }
+
+  function simulateQrSuccess() {
+    stopQrScanner();
+    if (appState.qrCheckedInToday) {
+      alert("本日の来場チェックインはすでに完了しています（1日1回制限）。\n※デモで再度押したい場合は次のタップでもう一度カウントできるようにリセットしました。");
+      appState.qrCheckedInToday = false;
+      return;
+    }
+    appState.qrCheckedInToday = true;
+    addStamp(`【遠野市民センター】の受付QRコード（${APP_CONFIG.VALID_QR_PREFIX}）を照合しました！`, "遠野市民センター");
+  }
+
+  function addStamp(msg, venueName = "遠野市民センター") {
+    if (appState.stamps < 5) {
+      appState.stamps += 1;
+      appState.classDays[2] = `【本日参加・${venueName}】受付QRチェックイン完了！ラダー運動とストレッチを実施。`;
+      saveState();
+      renderStamps();
+      renderCalendar();
+      alert(msg + "\nスタンプが1個貯まりました！（現在 " + appState.stamps + "/5 個）");
+    } else {
+      alert("すでに5個貯まっています！「くじを引く」ボタンを押してください。");
+    }
+  }
+
+  // ==================== くじ引き＆受付目視交換 ====================
+  function drawLottery() {
+    if (appState.stamps < 5) return;
+    const prizes = [
+      "遠野市内 共通商品券 500円分",
+      "岩手県産 お米券（1kg分）",
+      "市内路線バス・乗合タクシー利用券",
+      "遠野特産 ヘルシーお茶セット"
+    ];
+    const won = prizes[Math.floor(Math.random() * prizes.length)];
+    const ticketId = "TN-" + Math.floor(1000 + Math.random() * 9000);
+
+    appState.unclaimedPrize = { prize: won, code: ticketId };
+    appState.stamps = 0;
+    saveState();
+    renderStamps();
+    openTicketModal();
+  }
+
+  function openTicketModal() {
+    if (!appState.unclaimedPrize) return;
+    document.getElementById("prize-text").textContent = appState.unclaimedPrize.prize;
+    document.getElementById("ticket-code-text").textContent = "引換番号: " + appState.unclaimedPrize.code;
+    document.getElementById("lottery-modal").classList.add("show");
+  }
+
+  function closeLotteryModal() {
+    document.getElementById("lottery-modal").classList.remove("show");
+  }
+
+  function redeemTicket() {
+    if (confirm("受付スタッフの確認が完了し、景品を受け取りましたか？（押すと引換券は使用済みになります）")) {
+      appState.unclaimedPrize = null;
+      saveState();
+      renderStamps();
+      closeLotteryModal();
+      alert("景品の引換が完了しました！");
+    }
+  }
+
+  // ==================== 今日の目標チェック ====================
+  function toggleGoal(type) {
+    if (type === "walk") appState.walkDone = !appState.walkDone;
+    if (type === "stretch") appState.stretchDone = !appState.stretchDone;
+    saveState();
+    renderGoals();
+    renderCalendar();
+  }
+
+  function renderGoals() {
+    const btnWalk = document.getElementById("btn-walk");
+    const btnStretch = document.getElementById("btn-stretch");
+
+    btnWalk.textContent = appState.walkDone ? "達成済み ✓" : "記録する";
+    btnWalk.className = "check-btn" + (appState.walkDone ? " done" : "");
+
+    btnStretch.textContent = appState.stretchDone ? "達成済み ✓" : "記録する";
+    btnStretch.className = "check-btn" + (appState.stretchDone ? " done" : "");
+  }
+
+  // ==================== カレンダー描画 ====================
+  function renderCalendar() {
+    const grid = document.getElementById("calendar-grid");
+    grid.innerHTML = "";
+    const daysOfWeek = ["日", "月", "火", "水", "木", "金", "土"];
+    daysOfWeek.forEach(d => {
+      const h = document.createElement("div");
+      h.className = "cal-head";
+      h.textContent = d;
+      grid.appendChild(h);
+    });
+
+    for (let day = 1; day <= 31; day++) {
+      const cell = document.createElement("div");
+      cell.className = "cal-day";
+      cell.textContent = day;
+
+      const isTodayAchieved = (day === 2 && (appState.walkDone || appState.stretchDone));
+      const isPastAchieved = [1, 6, 8, 13, 15].includes(day);
+
+      if (appState.classDays[day]) {
+        cell.classList.add("has-class");
+      } else if (isTodayAchieved || isPastAchieved) {
+        cell.classList.add("has-record");
+      }
+
+      cell.onclick = () => showCalendarDetail(day, cell);
+      grid.appendChild(cell);
+    }
+  }
+
+  function showCalendarDetail(day, cellEl) {
+    document.querySelectorAll(".cal-day").forEach(c => c.classList.remove("selected"));
+    cellEl.classList.add("selected");
+
+    const detail = document.getElementById("calendar-detail");
+    if (appState.classDays[day]) {
+      detail.innerHTML = `<strong>12月${day}日の記録（教室参加）</strong><br>${appState.classDays[day]}`;
+    } else if (day === 2 && (appState.walkDone || appState.stretchDone)) {
+      let acts = [];
+      if (appState.walkDone) acts.push("1,000歩ウォーキング");
+      if (appState.stretchDone) acts.push("自宅簡単体操");
+      detail.innerHTML = `<strong>12月2日（本日）の記録</strong><br>達成項目：${acts.join("、")}`;
+    } else if ([1, 6, 8, 13, 15].includes(day)) {
+      detail.innerHTML = `<strong>12月${day}日の記録</strong><br>自宅での目標（1,000歩ウォーキング）を達成しました！`;
+    } else {
+      detail.innerHTML = `<strong>12月${day}日の記録</strong><br>記録はありません。無理のないペースで続けましょう。`;
+    }
+  }
+
+  // ==================== みんなの広場（投稿・削除・管理者強制削除） ====================
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function renderPosts() {
+    const list = document.getElementById("posts-list");
+    list.innerHTML = "";
+    appState.posts.forEach(post => {
+      const div = document.createElement("div");
+      div.className = "post-card";
+
+      let deleteBtnHtml = "";
+      if (post.isMine) {
+        deleteBtnHtml = `<button class="del-btn" onclick="deletePost(${post.id}, false)">🗑️ 削除</button>`;
+      } else if (isAdminMode) {
+        deleteBtnHtml = `<button class="del-btn admin-force" onclick="deletePost(${post.id}, true)">⚠️ 強制削除</button>`;
+      }
+
+      div.innerHTML = `
+        <div class="post-meta">
+          <span>👤 ${escapeHtml(post.name)} さん</span>
+          <span>${escapeHtml(post.time)}</span>
+        </div>
+        <div class="post-body">${escapeHtml(post.text)}</div>
+        <div class="post-actions">
+          <button class="react-btn ${post.liked ? 'active' : ''}" onclick="toggleLike(${post.id})">
+            👏 いいね！ (${post.likes})
+          </button>
+          ${deleteBtnHtml}
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function addPost(text) {
+    appState.posts.unshift({
+      id: Date.now(),
+      name: "あなた",
+      isMine: true,
+      time: "たった今",
+      text: text,
+      likes: 1,
+      liked: true
+    });
+    saveState();
+    renderPosts();
+  }
+
+  function submitCustomPost() {
+    const inputEl = document.getElementById("custom-post-text");
+    const text = inputEl.value.trim();
+    if (!text) {
+      alert("コメントを入力してください。");
+      return;
+    }
+    addPost(text);
+    inputEl.value = "";
+  }
+
+  function deletePost(id, isForcedByAdmin) {
+    const msg = isForcedByAdmin
+      ? "【管理者権限】この投稿を不適切な発言として強制削除しますか？"
+      : "自分の投稿を削除しますか？";
+    if (!confirm(msg)) return;
+
+    appState.posts = appState.posts.filter(p => p.id !== id);
+    saveState();
+    renderPosts();
+  }
+
+  function toggleLike(id) {
+    const target = appState.posts.find(p => p.id === id);
+    if (target) {
+      target.liked = !target.liked;
+      target.likes += target.liked ? 1 : -1;
+      saveState();
+      renderPosts();
+    }
+  }
+
+  // ==================== 復習動画のWeb内管理（追加・編集・削除） ====================
+  function extractYoutubeId(input) {
+    const trimmed = input.trim();
+    // すでに11桁IDのみの場合
+    if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+      return trimmed;
+    }
+    // 各種YouTube URL形式に対応（watch?v=, youtu.be/, embed/, shorts/）
+    const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+    const match = trimmed.match(regExp);
+    return match ? match[1] : null;
+  }
+
+  function saveVideoItem() {
+    const title = document.getElementById("video-title-input").value.trim();
+    const urlInput = document.getElementById("video-url-input").value.trim();
+    const point = document.getElementById("video-point-input").value.trim() || "無理のない範囲でゆっくり行いましょう。";
+    const editIdx = parseInt(document.getElementById("edit-video-index").value, 10);
+
+    if (!title) {
+      alert("動画タイトルを入力してください。");
+      return;
+    }
+    const ytId = extractYoutubeId(urlInput);
+    if (!ytId) {
+      alert("有効なYouTubeのURL、または11桁の動画IDを入力してください。");
+      return;
+    }
+
+    if (editIdx >= 0 && editIdx < appState.videos.length) {
+      appState.videos[editIdx] = { title, youtubeId: ytId, point };
+      alert("動画の内容を更新しました！");
+    } else {
+      appState.videos.push({ title, youtubeId: ytId, point });
+      alert("新しい復習動画を追加しました！");
+    }
+
+    saveState();
+    cancelEditVideo();
+    renderVideos();
+  }
+
+  function startEditVideo(index) {
+    const v = appState.videos[index];
+    if (!v) return;
+    document.getElementById("edit-video-index").value = index;
+    document.getElementById("video-title-input").value = v.title;
+    document.getElementById("video-url-input").value = `https://www.youtube.com/watch?v=${v.youtubeId}`;
+    document.getElementById("video-point-input").value = v.point;
+
+    document.getElementById("video-form-heading").textContent = "✏️ 選択中の動画を編集中";
+    document.getElementById("video-save-btn").textContent = "変更を保存する";
+    document.getElementById("video-cancel-btn").style.display = "flex";
+    document.getElementById("page-videos").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function cancelEditVideo() {
+    document.getElementById("edit-video-index").value = "-1";
+    document.getElementById("video-title-input").value = "";
+    document.getElementById("video-url-input").value = "";
+    document.getElementById("video-point-input").value = "";
+
+    document.getElementById("video-form-heading").textContent = "🎬 YouTube動画を追加する（管理者用）";
+    document.getElementById("video-save-btn").textContent = "動画を追加する";
+    document.getElementById("video-cancel-btn").style.display = "none";
+  }
+
+  function deleteVideoItem(index) {
+    if (!confirm("この復習動画をリストから削除しますか？")) return;
+    appState.videos.splice(index, 1);
+    saveState();
+    cancelEditVideo();
+    renderVideos();
+  }
+
+  function resetVideosToDefault() {
+    if (!confirm("復習動画リストを初期の2本に戻しますか？")) return;
+    appState.videos = JSON.parse(JSON.stringify(APP_CONFIG.DEFAULT_VIDEOS));
+    saveState();
+    cancelEditVideo();
+    renderVideos();
+  }
+
+  function renderVideos() {
+    const container = document.getElementById("video-list-container");
+    container.innerHTML = "";
+
+    if (appState.videos.length === 0) {
+      container.innerHTML = `<p style="font-size:14px; color:#6b7280; text-align:center; padding:20px 0;">現在登録されている動画はありません。</p>`;
+      return;
+    }
+
+    appState.videos.forEach((v, idx) => {
+      const block = document.createElement("div");
+      block.className = "video-card-item";
+
+      let adminBtns = "";
+      if (isAdminMode) {
+        adminBtns = `
+          <div class="video-admin-controls">
+            <button class="del-btn" style="flex:1;" onclick="startEditVideo(${idx})">✏️ 内容を変更</button>
+            <button class="del-btn admin-force" style="flex:1;" onclick="deleteVideoItem(${idx})">🗑️ 動画を削除</button>
+          </div>
+        `;
+      }
+
+      block.innerHTML = `
+        <h3 style="font-size:16px; font-weight:700; margin-bottom:4px;">${escapeHtml(v.title)}</h3>
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/${escapeHtml(v.youtubeId)}?rel=0" title="${escapeHtml(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p style="font-size:13px; color:#4b5563;">ポイント：${escapeHtml(v.point)}</p>
+        ${adminBtns}
+      `;
+      container.appendChild(block);
+    });
+  }
+
+  // ==================== 初期化 ====================
+  window.onload = () => {
+    document.getElementById("gform-link-btn").href = APP_CONFIG.GOOGLE_FORM_URL;
+    renderStamps();
+    renderGoals();
+    renderCalendar();
+    renderPosts();
+    renderVideos();
+    // 起動時に未達成目標があれば運動リマインドバナーを表示
+    triggerReminderNotification(false);
+  };
+</script>
+</body>
+</html>
